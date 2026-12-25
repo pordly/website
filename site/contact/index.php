@@ -32,7 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             cfg('email'),
             '=?UTF-8?B?' . base64_encode('Website enquiry from ' . mb_substr($in['name'], 0, 60)) . '?=',
             $body,
-            ['From' => cfg('mail_from'), 'Reply-To' => $in['email'], 'Content-Type' => 'text/plain; charset=UTF-8']
+            ['From' => cfg('mail_from'), 'Reply-To' => $in['email'], 'Content-Type' => 'text/plain; charset=UTF-8'],
+            '-f' . cfg('mail_from')
         ));
         if ($ok) {
             header('Location: /contact/?sent=1', true, 303);
@@ -54,8 +55,7 @@ page_start('Contact us', 'Tell Prodly Softwares what you want to build or fix, a
     <h1>Let’s talk about your project</h1>
     <p class="lead">A few lines are enough. Tell us what you need and who will use it, and we will take it from there.</p>
     <?php if ($m = cfg('email')): ?><p class="way"><?= icon('mail') ?><a href="mailto:<?= e($m) ?>"><?= e($m) ?></a></p><?php endif ?>
-    <?php if ($p = cfg('phone')): ?><p class="way"><?= icon('phone') ?><a href="tel:<?= e(preg_replace('/[^+\d]/', '', $p)) ?>"><?= e($p) ?></a></p><?php endif ?>
-    <?php if ($w = cfg('whatsapp')): ?><p class="way"><?= icon('message-circle') ?><a href="https://wa.me/<?= e(preg_replace('/\D/', '', $w)) ?>" target="_blank" rel="noopener">Message us on WhatsApp</a></p><?php endif ?>
+    <?php foreach (phone_links() as $link): ?><p class="way"><?= icon('phone') ?><?= $link ?></p><?php endforeach ?>
     <?php if ($a = cfg('address')): ?><p class="way"><?= icon('map-pin') ?><?= e($a) ?></p><?php endif ?>
     <?= photo('touch', '(max-width: 860px) 92vw, 480px', .62) ?>
   </div>

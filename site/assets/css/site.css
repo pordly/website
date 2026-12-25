@@ -118,6 +118,8 @@ a{color:var(--teal)}
 .contact{align-items:start;padding-block:clamp(40px,6vw,80px)}
 .contact .lead{margin-top:18px}.contact img{margin-top:28px}
 .way{display:flex;gap:12px;align-items:center;margin-bottom:10px;font-weight:500}.way .icon{color:var(--teal)}
+.wa{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 12px;border-radius:99px;background:#dcf5e5;color:#0b5a2e!important;font-size:.95rem;font-weight:600;text-decoration:none}
+.way .wa{margin-left:0}.wa .icon{color:inherit!important}
 .panel{padding:clamp(24px,4vw,40px);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line)}
 .panel h2{font-size:1.5rem;margin-bottom:18px}
 label{display:block;margin:16px 0 6px;font-weight:600}

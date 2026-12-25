@@ -25,6 +25,21 @@ function icon(string $name): string
     return '<svg class="icon" aria-hidden="true"><use href="' . asset('img/icons.svg') . '#' . $name . '"/></svg>';
 }
 
+/** Phone numbers as links. The one on WhatsApp also gets a chat link. */
+function phone_links(): array
+{
+    $out = [];
+    foreach (cfg('phones') ?: [] as $shown => $dial) {
+        $link = '<a href="tel:' . e($dial) . '">' . e($shown) . '</a>';
+        if ($dial === cfg('whatsapp')) {
+            $link .= ' <a class="wa" href="https://wa.me/' . preg_replace('/\D/', '', $dial) . '" target="_blank" rel="noopener">'
+                . icon('message-circle') . 'WhatsApp<span class="sr"> (opens in a new tab)</span></a>';
+        }
+        $out[] = $link;
+    }
+    return $out;
+}
+
 /** Responsive Unsplash photo. $ratio is height divided by width. */
 function photo(string $key, string $sizes, float $ratio = .75, bool $first = false): string
 {
@@ -132,7 +147,7 @@ function steps(): void
 
 function page_end(bool $cta = true): void
 {
-    $email = cfg('email'); $phone = cfg('phone'); $address = cfg('address');
+    $email = cfg('email'); $address = cfg('address');
     $social = array_filter(cfg('social'));
     if ($cta): ?>
 <section class="cta">
@@ -149,7 +164,7 @@ function page_end(bool $cta = true): void
       <p class="logo"><img src="/assets/img/logo.svg" width="36" height="36" alt=""><span>Prodly <b>Softwares</b></span></p>
       <p>Custom software, and products of our own.</p>
       <?php if ($email): ?><p><a href="mailto:<?= e($email) ?>"><?= e($email) ?></a></p><?php endif ?>
-      <?php if ($phone): ?><p><a href="tel:<?= e(preg_replace('/[^+\d]/', '', $phone)) ?>"><?= e($phone) ?></a></p><?php endif ?>
+      <?php foreach (phone_links() as $link): ?><p><?= $link ?></p><?php endforeach ?>
       <?php if ($address): ?><p><?= e($address) ?></p><?php endif ?>
       <?php if ($social): ?><p class="social"><?php foreach ($social as $n => $u): ?><a href="<?= e($u) ?>" target="_blank" rel="noopener"><?= e($n) ?></a><?php endforeach ?></p><?php endif ?>
     </div>

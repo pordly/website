@@ -16,7 +16,7 @@ To add a product, copy the Prodly LMS entry in `PRODUCTS`. It then appears in th
 
 To add a service, add it to `SERVICES`, create `site/services/<slug>/index.php` like the others, and add the page to `site/sitemap.xml`.
 
-**Set `email` in `site/inc/config.php` before going live.** The contact form delivers to that address and cannot send without it.
+The contact form delivers to `email` in `site/inc/config.php`. That mailbox must exist in cPanel under **Email Accounts**.
 
 ## Run it on your computer
 
