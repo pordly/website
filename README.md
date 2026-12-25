@@ -24,13 +24,19 @@ The contact form delivers to `email` in `site/inc/config.php`. That mailbox must
 
 Needs PHP 8.0 or newer with the mbstring extension.
 
-## Put it live (Namecheap cPanel)
+## Publishing
 
-The contents of `site/` go into `public_html`. In cPanel, open **Git Version Control**, create a repository from this one's clone URL, then use **Manage > Pull or Deploy > Update from Remote**, then **Deploy HEAD Commit**. The steps are in `.cpanel.yml`. Deploying adds and overwrites files; it does not delete any.
+Every push to `main` is published by GitHub Actions (`.github/workflows/deploy.yml`). It checks the PHP files, uploads the contents of `site/` to `public_html` over encrypted FTP, then confirms the live site shows the new version. Runs are listed under the **Actions** tab.
 
-You can also upload the contents of `site/` to `public_html` with File Manager.
+Publishing only adds and overwrites files that are in `site/`. It never deletes, so if you remove a page here, delete it in cPanel too. Changes made directly in cPanel are overwritten by the next publish.
 
-If the Namecheap parking page still shows, remove its index file from `public_html`.
+It needs three repository secrets, under **Settings > Secrets and variables > Actions**:
+
+| Secret | Value |
+| --- | --- |
+| `FTP_HOST` | The hosting server's name, for example `premium123.web-hosting.com` |
+| `FTP_USER` | A cPanel FTP account whose directory is `public_html`, for example `deploy@prodlysoftwares.com` |
+| `FTP_PASSWORD` | That account's password |
 
 ## Photos
 

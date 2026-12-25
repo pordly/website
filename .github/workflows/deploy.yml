@@ -1,0 +1,51 @@
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the PHP files
+        run: find site -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Check that the hosting details are set
+        id: ready
+        run: |
+          if [ -n "$FTP_HOST" ] && [ -n "$FTP_USER" ] && [ -n "$FTP_PASSWORD" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Nothing was published. Add the FTP_HOST, FTP_USER and FTP_PASSWORD secrets in the repository settings."
+          fi
+      - name: Upload to public_html
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          echo "$GITHUB_SHA" > site/version.txt
+          ./deploy/ftp.sh
+      - name: Check that the live site has this version
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          site=https://www.prodlysoftwares.com
+          live=$(curl -fsSL --retry 3 "$site/version.txt?$GITHUB_SHA" || true)
+          if [ "$live" != "$GITHUB_SHA" ]; then
+            echo "::error::The files were uploaded, but the live site does not show them. Check that the FTP account opens in public_html."
+            exit 1
+          fi
+          for page in / /services/ /products/ /contact/; do
+            curl -fsSL --retry 3 -o /dev/null "$site$page"
+          done

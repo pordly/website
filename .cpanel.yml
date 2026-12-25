@@ -1,5 +1,0 @@
----
-deployment:
-  tasks:
-    - /bin/mkdir -p $HOME/public_html
-    - /bin/cp -R site/. $HOME/public_html/
