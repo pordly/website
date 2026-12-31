@@ -46,6 +46,6 @@ jobs:
             echo "::error::The files were uploaded, but the live site does not show them. Check that the FTP account opens in public_html."
             exit 1
           fi
-          for page in / /services/ /products/ /contact/; do
+          for page in / /services/ /products/ /portfolio/ /contact/; do
             curl -fsSL --retry 3 -o /dev/null "$site$page"
           done

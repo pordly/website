@@ -19,6 +19,11 @@ page_start('Custom software, web and mobile apps', 'Prodly Softwares designs, bu
   </div>
 </section>
 <section class="deep"><div class="wrap"><?php product_blocks() ?></div></section>
+<section class="tint"><div class="wrap">
+  <div class="mid"><h2>Our work</h2><p>Websites we have built for clients. Open one and look around.</p></div>
+  <?php work_cards('h3') ?>
+  <p class="work-more"><a class="more" href="/portfolio/">See our portfolio <?= icon('arrow-right') ?></a></p>
+</div></section>
 <section class="wrap band">
   <div class="mid"><h2>Turn your idea into working software</h2><p>Take one service or the whole job, from design to support.</p></div>
   <?php service_cards() ?>

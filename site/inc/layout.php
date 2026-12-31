@@ -54,7 +54,7 @@ function page_start(string $title, string $description, string $path): void
 {
     $name = cfg('name');
     $full = $path === '/' ? "$name | $title" : "$title | $name";
-    $nav = [['/industries/', 'Industries'], ['/about/', 'About us']];
+    $nav = [['/industries/', 'Industries'], ['/portfolio/', 'Portfolio'], ['/about/', 'About us']];
     $on = fn(string $p) => str_starts_with($path, $p) ? ' aria-current="' . ($path === $p ? 'page' : 'true') . '"' : '';
     ?>
 <!DOCTYPE html>
@@ -138,6 +138,22 @@ function product_blocks(string $h = 'h2'): void
 <?php endforeach;
 }
 
+function work_cards(string $h = 'h2'): void
+{
+    echo '<ul class="work">';
+    foreach (WORK as $w): ?>
+<li class="card">
+  <img src="<?= asset('img/' . $w['image']) ?>" width="1200" height="648" loading="lazy" alt="Home page of the <?= e($w['name']) ?> website">
+  <div>
+    <p class="label"><?= e($w['label']) ?></p>
+    <<?= $h ?>><a href="<?= e($w['url']) ?>" target="_blank" rel="noopener"><?= e($w['name']) ?> <?= icon('arrow-up-right') ?><span class="sr">(opens in a new tab)</span></a></<?= $h ?>>
+    <p><?= e($w['text']) ?></p>
+  </div>
+</li>
+<?php endforeach;
+    echo '</ul>';
+}
+
 function steps(): void
 {
     echo '<ol class="steps">';
@@ -175,7 +191,7 @@ function page_end(bool $cta = true): void
       <?php foreach (PRODUCTS as $p): ?><li><a href="<?= e($p['url']) ?>" target="_blank" rel="noopener"><?= e($p['name']) ?> <?= icon('arrow-up-right') ?><span class="sr">(opens in a new tab)</span></a></li><?php endforeach ?>
     </ul></nav>
     <nav aria-label="Company"><h2>Company</h2><ul>
-      <li><a href="/services/">Services</a></li><li><a href="/industries/">Industries</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li>
+      <li><a href="/services/">Services</a></li><li><a href="/industries/">Industries</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/about/">About us</a></li><li><a href="/contact/">Contact</a></li>
     </ul></nav>
   </div>
   <p class="wrap legal">© <?= date('Y') ?> <?= e(cfg('name')) ?></p>
