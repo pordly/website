@@ -1,6 +1,6 @@
 <?php
 /**
- * Site content: products, services and industries.
+ * Site content: products, client work, services and industries.
  * Add an item to a list here and it appears in the menu, the pages and the footer.
  */
 
@@ -38,6 +38,31 @@ const PRODUCTS = [
         'note'    => 'Free for 30 days. No card needed.',
         'desktop' => 'lms-desktop.webp',
         'phone'   => 'lms-phone.webp',
+    ],
+];
+
+/** Client sites on the portfolio and home pages. Thumbnails are 1200 x 648 screenshots in assets/img. */
+const WORK = [
+    [
+        'name'  => 'Sri Lanka Tour Gate',
+        'url'   => 'https://srilankatourgate.com/',
+        'label' => 'Travel',
+        'text'  => 'A website for a tour company in Colombo. Travellers can compare routes and prices, browse experiences around the island, and ask for a trip of their own.',
+        'image' => 'work-sri-lanka-tour-gate.webp',
+    ],
+    [
+        'name'  => 'CIGS GemLab',
+        'url'   => 'https://cigs.lk/',
+        'label' => 'Gem testing',
+        'text'  => 'A website for the Ceylon Institute of Gemmological Sciences. It presents the lab’s testing and certification services, and lets people verify a gem certificate online.',
+        'image' => 'work-cigs-gemlab.webp',
+    ],
+    [
+        'name'  => 'Wonderway Travels',
+        'url'   => 'https://wonderwaytravels.com/',
+        'label' => 'Travel',
+        'text'  => 'A website for a travel company with holidays in Sri Lanka and abroad. Visitors can explore destinations, activities, cruises and packages, or ask for a tailor-made trip.',
+        'image' => 'work-wonderway-travels.webp',
     ],
 ];
 

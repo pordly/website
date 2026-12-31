@@ -7,12 +7,14 @@ The company website for https://www.prodlysoftwares.com. Plain PHP, with no buil
 | What | Where |
 | --- | --- |
 | Email, phone, WhatsApp, address, social links | `site/inc/config.php` |
-| Products, services, industries, process steps, photos | `site/inc/data.php` |
+| Products, portfolio, services, industries, process steps, photos | `site/inc/data.php` |
 | Header, footer and shared sections | `site/inc/layout.php` |
 | Home, about and other page text | the `index.php` in each folder of `site/` |
 | Colours and layout | `site/assets/css/site.css` |
 
 To add a product, copy the Prodly LMS entry in `PRODUCTS`. It then appears in the menu, the footer, and the home, services and products pages. Product links open in a new tab.
+
+To add a site to the portfolio, copy an entry in `WORK` and put a 1200 x 648 screenshot in `site/assets/img/`. It then appears on the portfolio and home pages.
 
 To add a service, add it to `SERVICES`, create `site/services/<slug>/index.php` like the others, and add the page to `site/sitemap.xml`.
 
